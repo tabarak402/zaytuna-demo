@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Zaytuna Atelier — concept demo</title>
+<meta name="description" content="Concept demo of an online catalog for a modest-fashion atelier in Almaty. Sample products and prices.">
+<!-- Link preview in WhatsApp / Instagram / Telegram -->
+<meta property="og:title" content="Zaytuna Atelier — каталог (демо)">
+<meta property="og:description" content="Закрытая одежда из ателье в Алматы. В наличии и пошив по вашим меркам. Заказ в WhatsApp.">
+<meta property="og:type" content="website">
+
+<!-- ===== META PIXEL =====
+     1) In Meta Events Manager create a Pixel and copy its ID (a long number).
+     2) Paste it below instead of PIXEL_ID, then delete the two marker lines PIXEL START and PIXEL END (with their comment signs).
+     The site already sends ViewContent (product opened) and Contact (WhatsApp button pressed). -->
+<!-- PIXEL START
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', 'PIXEL_ID');
+fbq('track', 'PageView');
+</script>
+PIXEL END -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ===== Colours: change the brand palette here ===== */
+:root{
+  --bg:#f6f1ea;        /* cream page background */
+  --paper:#fffdf9;     /* cards */
+  --ink:#2b2426;       /* main text */
+  --muted:#6f6566;     /* secondary text */
+  --line:#e3d9cc;      /* thin borders */
+  --wine:#5b5a3a;      /* olive accent (Zaytuna logo) */  --powder:#efd9d6;    /* powder pink */
+  --sand:#e6d8c4;      /* beige */
+  --grey:#8c8a88;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit}
+h1,h2,h3,.serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;letter-spacing:-.01em;line-height:1.08;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.band{padding-block:clamp(40px,6vw,88px)}
+[hidden]{display:none!important}
+
+/* demo notice */
+.notice{background:var(--ink);color:#f6f1ea;font-size:13px;text-align:center;padding:6px 16px}
+
+/* header */
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:20px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo .ring{width:44px;height:44px;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;font:600 11px/1 "Cormorant Garamond",serif;letter-spacing:.08em}
+.logo b{font:600 22px/1 "Cormorant Garamond",serif;letter-spacing:.12em}
+nav{display:flex;gap:22px;margin-left:auto;font-size:15px}
+nav a{text-decoration:none;color:var(--muted)}
+nav a:hover{color:var(--ink)}
+.lang{display:flex;border:1px solid var(--line);border-radius:99px;padding:3px}
+.lang button{border:0;background:none;padding:6px 12px;border-radius:99px;cursor:pointer;font-size:13px;font-weight:700}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:99px;border:1.5px solid var(--ink);text-decoration:none;font-weight:700;font-size:15px;cursor:pointer;background:none}
+.btn.wa{background:var(--wine);border-color:var(--wine);color:#fff}
+.btn.wa:hover{background:#561523}
+.btn[aria-disabled=true]{background:#cfc5c0;border-color:#cfc5c0;color:#fff;pointer-events:none}
+.btn svg{width:20px;height:20px}
+
+/* hero */
+.hero-top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end;padding-top:clamp(32px,5vw,64px)}
+.hero h1{font-size:clamp(44px,7vw,92px);font-weight:500}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--wine);margin-bottom:18px}
+.hero p{color:var(--muted);max-width:44ch;margin:0 0 20px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.rail{margin-top:28px;background:var(--powder);border-radius:200px 200px 0 0;overflow:hidden}
+.rail svg{width:100%;height:auto;aspect-ratio:900/380}
+
+/* catalog */
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-bottom:20px}
+.head h2{font-size:clamp(34px,4.5vw,52px)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:24px;scrollbar-width:none}
+.chips button{flex:none;border:1px solid var(--line);background:var(--paper);border-radius:99px;padding:10px 16px;cursor:pointer;font-size:14px;white-space:nowrap}
+.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.related{margin:clamp(32px,4vw,56px) 0 clamp(40px,6vw,80px);padding-top:32px;border-top:1px solid var(--line)}
+.related h2{font-size:clamp(28px,3.5vw,40px);margin-bottom:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:28px 20px}
+.card{text-decoration:none;display:block}
+.card .pic{background:var(--paper);border-radius:14px;aspect-ratio:4/5;display:grid;place-items:center;transition:background .2s}
+.card:hover .pic{background:var(--sand)}
+.card .pic svg{width:78%;height:88%}
+.card h3{font:600 20px/1.2 "Cormorant Garamond",serif;margin:12px 0 4px}
+.card .pic{position:relative;overflow:hidden;transition:background .4s,box-shadow .4s}
+.card:hover .pic{box-shadow:0 14px 30px -18px rgba(43,36,38,.35)}
+.card .pic svg{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.card:hover .pic svg{transform:scale(1.05)}
+.card .meta{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:14px}
+.dots{display:flex;gap:4px}
+.dots i{width:12px;height:12px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}
+
+/* about */
+.about{background:var(--paper);border-block:1px solid var(--line)}
+.about-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+.about h2{font-size:clamp(34px,4.5vw,52px);margin-bottom:16px}
+.about p{color:var(--muted);margin:0 0 14px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.steps li{display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:start;background:var(--bg);border-radius:14px;padding:18px}
+.steps .n{width:48px;height:48px;border-radius:50%;background:var(--powder);display:grid;place-items:center;font:600 24px/1 "Cormorant Garamond",serif;color:var(--wine)}
+.steps b{display:block}
+.steps span{color:var(--muted);font-size:15px}
+
+/* contact */
+.contact-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:24px}
+.box h3{font-size:26px;margin-bottom:8px}
+.box p{margin:0 0 6px;color:var(--muted)}
+.box .big{color:var(--ink);font-weight:700}
+
+/* product page */
+.back{display:inline-flex;align-items:center;gap:6px;margin:24px 0;text-decoration:none;color:var(--muted);font-size:15px}
+.prod{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start;padding-bottom:64px}
+.prod .pic{background:var(--paper);border-radius:18px;aspect-ratio:4/5;display:grid;place-items:center;position:sticky;top:88px;transition:background .3s}
+.prod .pic svg{width:70%;height:86%}
+.prod h1{font-size:clamp(38px,5vw,60px);margin:6px 0 10px}
+.cat{color:var(--wine);font-weight:700;font-size:14px}
+.price{font-size:24px;font-weight:700;margin-bottom:16px}
+.desc{color:var(--muted);margin:0 0 24px}
+fieldset{border:0;padding:0;margin:0 0 22px}
+legend{font-weight:700;margin-bottom:10px;font-size:15px}
+legend em{font-style:normal;font-weight:400;color:var(--muted)}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opts input{position:absolute;opacity:0;pointer-events:none}
+.sw{width:44px;height:44px;border-radius:50%;border:1px solid rgba(0,0,0,.18);cursor:pointer;display:block;box-shadow:0 0 0 3px var(--bg)}
+.opts input:checked+.sw{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--ink)}
+.sz{min-width:56px;height:48px;border:1px solid var(--line);background:var(--paper);border-radius:10px;display:grid;place-items:center;cursor:pointer;font-weight:700}
+.opts input:checked+.sz{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.opts input:focus-visible+span{outline:2px solid var(--wine);outline-offset:3px}
+.order .btn{width:100%}
+.preview{margin-top:14px;background:#e9f3e6;border-radius:12px 12px 12px 2px;padding:12px 14px;font-size:14px;white-space:pre-line;color:#26402a}
+.preview small{display:block;color:#5d7461;margin-bottom:4px}
+details{margin-top:22px;border-top:1px solid var(--line);padding-top:14px}
+details p{color:var(--muted);font-size:15px;margin:10px 0 0}
+summary{cursor:pointer;font-weight:700}
+.sg-link{background:none;border:0;padding:0;margin-left:12px;font:inherit;font-size:14px;font-weight:500;color:var(--wine);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+table{border-collapse:collapse;width:100%;margin-top:10px;font-size:14px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+.scroll{overflow-x:auto}
+.facts{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:6px;color:var(--muted);font-size:15px}
+/* order type: in stock / made to measure */
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg span{display:block;border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:12px 14px;cursor:pointer;height:100%}
+.seg b{display:block;font-size:15px}
+.seg small{color:var(--muted);font-size:13px;line-height:1.4;display:block}
+.opts input:checked+.seg-o{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.measure{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}
+.measure label{display:grid;gap:4px;font-size:14px;color:var(--muted)}
+.measure input{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px;height:48px;padding:0 12px;width:100%}
+.measure input:focus{outline:2px solid var(--wine);outline-offset:1px}
+.hint{font-size:13px;color:var(--muted);margin:8px 0 0}
+/* store */
+.store{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;align-items:stretch}
+.map{border:0;width:100%;height:100%;min-height:320px;border-radius:14px;background:var(--sand)}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+
+footer{background:var(--ink);color:#d9cfc6;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-block:32px}
+footer b{color:#fff;font:600 22px/1 "Cormorant Garamond",serif;letter-spacing:.12em}
+
+@media(max-width:860px){
+  .hero-top,.about-grid,.prod{grid-template-columns:1fr}
+  .contact-grid,.store{grid-template-columns:1fr}
+  .prod .pic{position:static}
+}
+@media(max-width:640px){
+  .order{position:sticky;bottom:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);margin-inline:-20px;padding:12px 20px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+  .order .preview{display:none}
+  nav{display:none}
+  .lang{margin-left:auto}
+  .rail{border-radius:120px 120px 0 0}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}
+  .card h3{font-size:17px}
+}
+.craft{background:var(--paper);border-block:1px solid var(--line)}
+.craft-title{font-size:clamp(34px,4.5vw,52px);margin-bottom:36px}
+.craft-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:32px 24px}
+@media(max-width:860px){.craft-grid{grid-template-columns:repeat(2,1fr)}}
+.craft-grid>div{border-top:1px solid var(--ink);padding-top:18px}
+.craft .num{font:500 24px/1 "Cormorant Garamond",serif;font-variant-numeric:lining-nums;color:var(--wine)}
+.craft h3{font-size:26px;margin:10px 0 8px}
+.craft p{color:var(--muted);margin:0;font-size:15px}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero-top>*{animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
+.hero-top>*:nth-child(2){animation-delay:.2s}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<!-- Shared SVG effects used by every garment drawing -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="sheen" x1="0" x2="1" y1="0" y2="0.3">
+      <stop offset="0" stop-color="#fff" stop-opacity=".28"/>
+      <stop offset=".45" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".16"/>
+    </linearGradient>
+    <pattern id="knit" width="6" height="8" patternUnits="userSpaceOnUse">
+      <path d="M0 0 L3 4 L6 0 M0 4 L3 8 L6 4" fill="none" stroke="#000" stroke-opacity=".09" stroke-width="1"/>
+    </pattern>
+  </defs>
+</svg>
+
+<div class="notice" data-t="notice">Concept demo — not the official Zaytuna Atelier website. Products, prices and pictures are samples.</div>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="Zaytuna Atelier">
+      <span class="ring">ZA</span><b>ZAYTUNA</b>
+    </a>
+    <nav>
+      <a href="#catalog" data-t="navCatalog">Catalog</a>
+      <a href="#about" data-t="navAbout">About</a>
+      <a href="#store" data-t="navStore">Store</a>
+      <a href="#contact" data-t="navContact">Contact</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="ru" aria-pressed="true">RU</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<!-- ================= HOME VIEW ================= -->
+<div id="home">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-top">
+        <div>
+  <div class="eyebrow" data-t="eyebrow">Atelier · Almaty · New collection</div>
+  <h1 data-t="heroTitle">Sew lovely and beautiful</h1>
+</div>
+        <div>
+          <p data-t="heroText">Modest clothing from our own atelier in Almaty. Take a piece from stock or have it sewn to your height and size, and order in one message on WhatsApp. Delivery across Kazakhstan, Russia and the CIS.</p>
+          <div class="cta">
+            <a class="btn" href="#catalog" data-t="heroCatalog">View catalog</a>
+            <a class="btn wa" id="heroWa" target="_blank" rel="noopener"><span data-t="heroWa">Write on WhatsApp</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="rail" id="rail"></div>
+    </div>
+  </section>
+
+  <section class="band" id="catalog">
+    <div class="wrap">
+      <div class="head">
+        <h2 data-t="catalogTitle">Catalog</h2>
+        <span class="muted" id="count" style="color:var(--muted)"></span>
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="Categories"></div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="band about" id="about">
+    <div class="wrap about-grid">
+      <div>
+        <h2 data-t="aboutTitle">Made in our own atelier</h2>
+        <p data-t="aboutP1">Zaytuna is a small Almaty atelier that designs and sews its own collections: comfortable sets, tunics, bombers and soft alpaca knits for women who love modest, elegant clothing.</p>
+        <p data-t="aboutP2">Every piece is cut and sewn in-house, so we can answer any question about fabric, fit and length before you order.</p>
+      </div>
+      <div>
+        <h2 class="serif" style="font-size:32px;margin-bottom:16px" data-t="howTitle">How to order</h2>
+        <ol class="steps">
+          <li><span class="n">1</span><div><b data-t="s1">Choose a piece</b><span data-t="s1t">Pick the colour, then "In stock" or "Made to measure" with your height and size.</span></div></li>
+          <li><span class="n">2</span><div><b data-t="s2">Send it on WhatsApp</b><span data-t="s2t">The button writes the whole order for you. Nothing to type.</span></div></li>
+          <li><span class="n">3</span><div><b data-t="s3">Pay with Kaspi and receive</b><span data-t="s3t">We confirm, send a Kaspi payment link and tell you the delivery or sewing time.</span></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+    <section class="band craft" id="craft">
+    <div class="wrap">
+      <div class="eyebrow" data-t="craftEyebrow">Our atelier</div>
+      <h2 class="craft-title" data-t="craftTitle">How we sew</h2>
+      <div class="craft-grid">
+        <div><span class="num">01</span><h3 data-t="c1">Fabric</h3><p data-t="c1t">We choose soft, breathable fabrics that keep their shape and do not show through.</p></div>
+        <div><span class="num">02</span><h3 data-t="c2">Cut</h3><p data-t="c2t">Each piece is cut in our atelier, with extra length and room where modest clothing needs it.</p></div>
+        <div><span class="num">03</span><h3 data-t="c3">Sewing</h3><p data-t="c3t">Neat seams, and every piece is checked by hand, so it lasts for years.</p></div>
+        <div><span class="num">04</span><h3 data-t="c4">Your fit</h3><p data-t="c4t">Made to measure? We sew to your height and size before it is sent to you.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="band" id="store">
+    <div class="wrap">
+      <h2 style="font-size:clamp(34px,4.5vw,52px);margin-bottom:24px" data-t="storeTitle">Visit our store</h2>
+      <div class="store">
+        <div class="box">
+          <h3 data-t="storeSub">Showroom in Almaty</h3>
+          <p class="big" data-t="address">Shalyapina St. 1/18 bld. 6, NEST GRAND residential complex</p>
+          <p data-t="hours">Open 11:00 – 20:00</p>
+          <p data-t="storeNote">Try on the collection, choose fabric and colour, and get measured for made-to-measure pieces.</p>
+          <div class="links">
+            <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%D0%A8%D0%B0%D0%BB%D1%8F%D0%BF%D0%B8%D0%BD%D0%B0+1%2F18+%D0%BA6+%D0%90%D0%BB%D0%BC%D0%B0%D1%82%D1%8B">Google Maps</a>
+            <a class="btn" target="_blank" rel="noopener" href="https://2gis.kz/almaty/search/%D0%A8%D0%B0%D0%BB%D1%8F%D0%BF%D0%B8%D0%BD%D0%B0%201%2F18%20%D0%BA6">2GIS</a>
+          </div>
+        </div>
+        <!-- Map loads only when visible. Check the pin with the real address before launch. -->
+        <iframe class="map" loading="lazy" title="Map" referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=%D0%A8%D0%B0%D0%BB%D1%8F%D0%BF%D0%B8%D0%BD%D0%B0+1%2F18+%D0%BA6+%D0%90%D0%BB%D0%BC%D0%B0%D1%82%D1%8B&output=embed"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="contact" style="padding-top:0">
+    <div class="wrap">
+      <h2 style="font-size:clamp(34px,4.5vw,52px);margin-bottom:24px" data-t="contactTitle">Write to us</h2>
+      <div class="contact-grid">
+        <div class="box">
+          <h3 data-t="mtmTitle">Made to measure</h3>
+          <p class="big" data-t="mtm1">Sewn to your height and size</p>
+          <p data-t="mtm2">Choose "Made to measure" on any piece. We will confirm the measurements and sewing time in WhatsApp.</p>
+        </div>
+        <div class="box">
+          <h3>WhatsApp</h3>
+          <p class="big" id="waText"></p>
+          <p data-t="waNote">Orders, sizes and questions</p>
+          <a class="btn wa" id="contactWa" target="_blank" rel="noopener" style="margin-top:10px"><span data-t="heroWa">Write on WhatsApp</span></a>
+        </div>
+        <div class="box">
+          <h3 data-t="shipTitle">Delivery</h3>
+          <p class="big" data-t="ship1">Kazakhstan, Russia and the CIS</p>
+          <p data-t="ship2">Delivery cost and time are confirmed in WhatsApp. Instagram: @zaytuna_atelier</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= PRODUCT VIEW ================= -->
+<div id="product" hidden>
+  <div class="wrap">
+    <a class="back" href="#catalog">← <span data-t="back">Back to catalog</span></a>
+    <div class="prod">
+      <div class="pic" id="pPic"></div>
+      <div>
+        <div class="cat" id="pCat"></div>
+        <h1 id="pName"></h1>
+        <div class="price" id="pPrice"></div>
+        <p class="desc" id="pDesc"></p>
+        <fieldset>
+          <legend><span data-t="colour">Colour</span>: <em id="pColourName"></em></legend>
+          <div class="opts" id="pColours"></div>
+        </fieldset>
+        <fieldset>
+          <legend data-t="orderType">How would you like it?</legend>
+          <div class="opts seg" id="pType">
+            <label><input type="radio" name="type" value="stock" checked><span class="seg-o"><b data-t="tStock">In stock</b><small data-t="tStockT">Ready to ship, standard sizes</small></span></label>
+            <label><input type="radio" name="type" value="mtm"><span class="seg-o"><b data-t="tMtm">Made to measure</b><small data-t="tMtmT">Sewn to your height and size</small></span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend><span data-t="size">Size</span> <button type="button" class="sg-link" id="sgBtn" data-t="sizeGuide">Size guide</button></legend>
+          <div class="opts" id="pSizes"></div>
+          <p class="hint" data-t="modelInfo">The model is 168 cm tall and wears size S.</p>
+        </fieldset>
+        <fieldset id="pMeasure" hidden>
+          <legend data-t="measureTitle">Your measurements</legend>
+          <div class="measure">
+            <label><span data-t="height">Height, cm</span><input id="pHeight" type="number" inputmode="numeric" min="130" max="200" placeholder="165"></label>
+            <label><span data-t="note">Comment (optional)</span><input id="pNote" type="text" maxlength="80"></label>
+          </div>
+          <p class="hint" data-t="measureHint">We will check the other measurements with you in WhatsApp.</p>
+        </fieldset>
+        <div class="order">
+          <a class="btn wa" id="pOrder" target="_blank" rel="noopener"></a>
+          <div class="preview" id="pPreview"></div>
+        </div>
+        <ul class="facts">
+          <li data-t="fact1">Sewn in our Almaty atelier</li>
+          <li data-t="fact2">Delivery across Kazakhstan, Russia and the CIS · payment by Kaspi link</li>
+          <li data-t="fact3">Fit questions? Ask us in the same chat</li>
+        </ul>
+        <details id="sg">
+          <summary data-t="sizeGuide">Size guide</summary>
+          <div class="scroll">
+            <table>
+              <thead><tr><th data-t="size">Size</th><th>RU</th><th data-t="bust">Bust, cm</th><th data-t="waist">Waist, cm</th><th data-t="hips">Hips, cm</th></tr></thead>
+              <tbody>
+                <tr><td>S</td><td>42–44</td><td>84–88</td><td>66–70</td><td>90–94</td></tr>
+                <tr><td>M</td><td>44–46</td><td>88–92</td><td>70–74</td><td>94–98</td></tr>
+                <tr><td>L</td><td>46–48</td><td>92–98</td><td>74–80</td><td>98–104</td></tr>
+                <tr><td>XL</td><td>48–50</td><td>98–104</td><td>80–86</td><td>104–110</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="hint" data-t="howMeasure">Measure over light clothing, keeping the tape snug but not tight. Between two sizes? Choose the larger one or ask us in WhatsApp.</p>
+        </details>
+        <details>
+          <summary data-t="careTitle">Fabric and care</summary>
+          <p data-t="careText">Gentle wash at 30 °C, inside out. Do not bleach. Dry flat, iron on low heat. Exact fabric composition is written in the product description, or ask us in WhatsApp.</p>
+        </details>
+        <details>
+          <summary data-t="delTitle">Delivery and payment</summary>
+          <p data-t="delText">In stock: we send within Almaty, across Kazakhstan, to Russia and the CIS. Made to measure: we confirm the sewing time in WhatsApp before you pay. Payment by Kaspi link after we confirm your order.</p>
+        </details>
+      </div>
+    </div>
+    <section class="related">
+      <h2 data-t="relTitle">Wear it with</h2>
+      <div class="grid" id="pRelated"></div>
+    </section>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>ZAYTUNA</b><div style="margin-top:8px" data-t="footTag">sew lovely and beautiful</div></div>
+    <div data-t="footDemo">Concept demo site. Sample products, prices and illustrations.</div>
+  </div>
+</footer>
+
+<script>
+{
+/* =========================================================
+   1) SETTINGS — the WhatsApp number (digits only, with country code).
+      This is a PLACEHOLDER. Put the shop's real number here.
+   ========================================================= */
+const WHATSAPP = "77000000000";
+const WHATSAPP_SHOWN = "+7 700 000 00 00 (demo)";
+
+/* 2) COLOURS available for products: id: [hex, English, Russian] */
+const COLOURS = {
+  cream:    ["#efe6d6", "Milk",      "Молочный"],
+  beige:    ["#d6bf9f", "Beige",     "Бежевый"],
+  grey:     ["#a3a09d", "Grey",      "Серый"],
+  graphite: ["#4b4a4c", "Graphite",  "Графит"],
+  black:    ["#26232a", "Black",     "Чёрный"],
+  powder:   ["#e6c3c0", "Powder",    "Пудровый"],
+  burgundy: ["#6e1f2f", "Burgundy",  "Бордовый"],
+  choco:    ["#5b4033", "Chocolate", "Шоколад"]
+};
+
+/* 3) CATEGORIES: id: [English, Russian, drawing] */
+const CATS = {
+  "hoodie-pants": ["Hoodie & pants", "Худи и брюки",  "setPants"],
+  "hoodie-skirt": ["Hoodie & skirt", "Худи и юбка",   "setSkirt"],
+  "bomber":       ["Bombers",        "Бомберы",       "bomber"],
+  "zip":          ["Three-thread zip-ups", "Зип-худи (трёхнитка)", "zip"],
+  "alpaca":       ["Alpaca",         "Альпака",       "coat"],
+  "tunic":        ["Tunics",         "Туники",        "tunic"],
+  "jacket":       ["Jackets",        "Жакеты",        "jacket"],
+  "dress":        ["Dresses",        "Платья",        "dress"]
+};
+
+/* 4) PRODUCTS — add, remove or edit items here.
+      id must be unique (letters, digits, dashes). price is in tenge. */
+const PRODUCTS = [
+  {id:"cloud-set",    cat:"hoodie-pants", price:52500, colours:["cream","grey","powder"],
+   en:["Cloud set","Soft brushed-cotton hoodie with wide straight pants. Relaxed fit, deep hood, kangaroo pocket."],
+   ru:["Комплект «Облако»","Мягкое худи из футера с начёсом и широкие прямые брюки. Свободный крой, глубокий капюшон."]},
+  {id:"weekend-set",  cat:"hoodie-pants", price:48500, colours:["graphite","beige"],
+   en:["Weekend set","Everyday hoodie and pants in dense knit that keeps its shape after washing."],
+   ru:["Комплект «Выходной»","Повседневный комплект из плотного трикотажа, держит форму после стирки."]},
+  {id:"soft-line",    cat:"hoodie-skirt", price:56500, colours:["beige","powder","grey"],
+   en:["Soft line set","Long hoodie with a floor-length A-line skirt on a soft elastic waist."],
+   ru:["Комплект «Мягкая линия»","Удлинённое худи и юбка-трапеция в пол на мягкой резинке."]},
+  {id:"pleat-set",    cat:"hoodie-skirt", price:59500, colours:["graphite","burgundy"],
+   en:["Pleated set","Hoodie paired with a flowing pleated maxi skirt. Warm, modest and easy to wear."],
+   ru:["Комплект «Плиссе»","Худи и струящаяся юбка-плиссе макси. Тепло, закрыто и удобно."]},
+  {id:"quilted-bomber", cat:"bomber", price:62500, colours:["burgundy","black","beige"],
+   en:["Quilted bomber","Lightly padded bomber with ribbed collar and cuffs. Fits over a hoodie."],
+   ru:["Стёганый бомбер","Лёгкий утеплённый бомбер с трикотажными манжетами. Можно носить поверх худи."]},
+  {id:"satin-bomber", cat:"bomber", price:65500, colours:["cream","grey"],
+   en:["Satin bomber","Satin-finish bomber with a soft lining. Dressy enough for evenings."],
+   ru:["Атласный бомбер","Бомбер из атласной ткани на мягкой подкладке. Подойдёт и для вечера."]},
+  {id:"zip-classic",  cat:"zip", price:38500, colours:["grey","cream","choco"],
+   en:["Three-thread zip-up","Classic zip hoodie in three-thread fleece, warm and breathable."],
+   ru:["Зип-худи из трёхнитки","Классическое зип-худи из трёхнитки, тёплое и дышащее."]},
+  {id:"zip-long",     cat:"zip", price:41500, colours:["powder","graphite"],
+   en:["Long zip-up","Hip-length zip hoodie with side pockets, cut a little longer for coverage."],
+   ru:["Удлинённое зип-худи","Удлинённое зип-худи с карманами, закрывает бёдра."]},
+  {id:"alpaca-cardigan", cat:"alpaca", price:69500, colours:["beige","cream","choco"],
+   en:["Alpaca cardigan","Long open cardigan knitted with alpaca wool. Very soft and light."],
+   ru:["Кардиган из альпаки","Длинный кардиган из пряжи с альпакой. Очень мягкий и лёгкий."]},
+  {id:"alpaca-coat",  cat:"alpaca", price:89500, colours:["grey","beige"],
+   en:["Alpaca coat","Knee-length knitted alpaca coat for cool days."],
+   ru:["Пальто из альпаки","Вязаное пальто из альпаки до колена для прохладных дней."]},
+  {id:"easy-tunic",   cat:"tunic", price:34500, colours:["cream","powder","grey"],
+   en:["Easy tunic","Knee-length tunic with side slits. Wear with pants or a skirt."],
+   ru:["Туника","Туника до колена с боковыми разрезами. Носите с брюками или юбкой."]},
+  {id:"flow-tunic",   cat:"tunic", price:36500, colours:["burgundy","graphite"],
+   en:["Flowing tunic","Loose tunic in a soft drape fabric with long sleeves."],
+   ru:["Струящаяся туника","Свободная туника из мягкой струящейся ткани с длинным рукавом."]},
+  {id:"tailored-jacket", cat:"jacket", price:55500, colours:["graphite","beige","black"],
+   en:["Tailored jacket","Hip-length jacket with notch lapels and two buttons."],
+   ru:["Жакет","Жакет до бедра с классическими лацканами на двух пуговицах."]},
+  {id:"maxi-dress",   cat:"dress", price:57500, colours:["burgundy","powder","black"],
+   en:["Maxi dress","Floor-length dress with long sleeves and a soft belt."],
+   ru:["Платье макси","Платье в пол с длинным рукавом и мягким поясом."]},
+  {id:"belted-dress", cat:"dress", price:52500, colours:["grey","choco"],
+   en:["Belted dress","Flowing everyday dress with a gathered skirt and belt."],
+   ru:["Платье с поясом","Струящееся повседневное платье с юбкой на сборке и поясом."]}
+];
+const SIZES = ["S","M","L","XL"];
+
+/* 5) TEXTS in both languages */
+const T = {
+  en:{},  /* English is already written in the HTML */
+  ru:{
+    notice:"Демо-концепт — не официальный сайт Zaytuna Atelier. Товары, цены и изображения — примеры.",
+    navCatalog:"Каталог", navAbout:"О нас", navContact:"Контакты",
+        craftEyebrow:"Наше ателье", craftTitle:"Как мы шьём",
+    c1:"Ткань", c1t:"Выбираем мягкие, дышащие ткани, которые держат форму и не просвечивают.",
+    c2:"Крой", c2t:"Каждую модель кроим в своём ателье — с запасом длины и свободы там, где это важно.",
+    c3:"Пошив", c3t:"Аккуратные швы и проверка каждой вещи, чтобы она служила годами.",
+    c4:"Ваша посадка", c4t:"Шьём на заказ? Подгоняем под ваш рост и размер перед отправкой.",
+    heroTitle:"Sew lovely and beautiful",
+    eyebrow:"Ателье · Алматы · Новая коллекция",
+    heroText:"Закрытая одежда из нашего ателье в Алматы. Возьмите модель в наличии или закажите пошив на ваш рост и размер — одним сообщением в WhatsApp. Доставка по Казахстану, России и СНГ.",
+    heroCatalog:"Смотреть каталог", heroWa:"Написать в WhatsApp",
+    catalogTitle:"Каталог",
+    aboutTitle:"Шьём в собственном ателье",
+    aboutP1:"Zaytuna — небольшое ателье в Алматы, которое само придумывает и шьёт свои коллекции: удобные комплекты, туники, бомберы и мягкий трикотаж из альпаки для женщин, которые любят закрытую и элегантную одежду.",
+    aboutP2:"Каждая вещь кроится и шьётся у нас, поэтому мы ответим на любой вопрос о ткани, посадке и длине до заказа.",
+    howTitle:"Как заказать",
+    s1:"Выберите модель", s1t:"Цвет, затем «В наличии» или «Пошив по меркам» с вашим ростом и размером.",
+    s2:"Отправьте в WhatsApp", s2t:"Кнопка сама составит весь заказ. Ничего печатать не нужно.",
+    s3:"Оплатите через Kaspi и получите", s3t:"Мы подтвердим заказ, пришлём ссылку на оплату Kaspi и сообщим срок доставки или пошива.",
+    navStore:"Магазин",
+    storeTitle:"Приходите в магазин", storeSub:"Шоурум в Алматы",
+    address:"ул. Шаляпина 1/18 к6, ЖК NEST GRAND", hours:"Работаем с 11:00 до 20:00",
+    storeNote:"Примерьте коллекцию, выберите ткань и цвет, снимите мерки для пошива.",
+    contactTitle:"Напишите нам",
+    mtmTitle:"Пошив по меркам", mtm1:"Сошьём на ваш рост и размер", mtm2:"Выберите «Пошив по меркам» на странице любой модели. Мерки и срок пошива уточним в WhatsApp.",
+    waNote:"Заказы, размеры и вопросы",
+    shipTitle:"Доставка", ship1:"Казахстан, Россия и СНГ", ship2:"Стоимость и срок доставки уточним в WhatsApp. Instagram: @zaytuna_atelier",
+    back:"Назад в каталог", colour:"Цвет", size:"Размер", sizeGuide:"Таблица размеров",
+    bust:"Грудь, см", waist:"Талия, см", hips:"Бёдра, см",
+    relTitle:"С этим носят",
+    careTitle:"Состав и уход", careText:"Деликатная стирка при 30 °C, наизнанку. Не отбеливать. Сушить в расправленном виде, гладить при низкой температуре. Точный состав ткани — в описании модели или спросите нас в WhatsApp.",
+    delTitle:"Доставка и оплата", delText:"В наличии: отправляем по Алматы, Казахстану, в Россию и СНГ. Пошив по меркам: срок пошива согласуем в WhatsApp до оплаты. Оплата ссылкой Kaspi после подтверждения заказа.",
+    modelInfo:"Рост модели 168 см, на ней размер S.",
+    howMeasure:"Снимайте мерки поверх лёгкой одежды, сантиметр не затягивайте. Между двумя размерами? Выберите больший или спросите нас в WhatsApp.",    orderType:"Как хотите заказать?", tStock:"В наличии", tStockT:"Готово к отправке, стандартные размеры",
+    tMtm:"Пошив по меркам", tMtmT:"Сошьём на ваш рост и размер",
+    measureTitle:"Ваши мерки", height:"Рост, см", note:"Комментарий (необязательно)",
+    measureHint:"Остальные мерки уточним с вами в WhatsApp.",
+    fact1:"Сшито в нашем ателье в Алматы", fact2:"Доставка по Казахстану, России и СНГ · оплата ссылкой Kaspi", fact3:"Вопросы по посадке? Спросите в том же чате",
+    footTag:"sew lovely and beautiful",
+    footDemo:"Демо-концепт сайта. Товары, цены и иллюстрации — примеры."
+  }
+};
+const UI = {
+  en:{all:"All", items:n=>n+" items", order:"Order on WhatsApp", pick:"Choose a size to order",
+      pickH:"Enter your height to order",
+      preview:"Your message", hello:"Hello! I would like to order:", c:"Colour", s:"Size", p:"Price",
+      t:"Order", stock:"In stock", mtm:"Made to measure", h:"Height", n:"Comment", code:"Code",
+      general:"Hello! I have a question about your clothes."},
+  ru:{all:"Все", items:n=>n+" "+(n%10==1&&n%100!=11?"товар":(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?"товара":"товаров")),
+      order:"Заказать в WhatsApp", pick:"Выберите размер для заказа",
+      pickH:"Укажите рост для заказа",
+      preview:"Ваше сообщение", hello:"Здравствуйте! Хочу заказать:", c:"Цвет", s:"Размер", p:"Цена",
+      t:"Заказ", stock:"В наличии", mtm:"Пошив по меркам", h:"Рост", n:"Комментарий", code:"Код",
+      general:"Здравствуйте! У меня вопрос по вашей одежде."}
+};
+
+/* ---------- garment drawings (simple SVG shapes) ---------- */
+const shade = "rgba(0,0,0,.16)", line = 'fill="none" stroke="rgba(0,0,0,.22)" stroke-width="1.4" stroke-linecap="round"';
+const part = (d, c, extra="") => `<path d="${d}" fill="${c}" stroke="rgba(0,0,0,.18)" stroke-width="1.2"/><path d="${d}" fill="url(#sheen)"/>${extra}`;
+const HOODIE = "M68 34 Q100 52 132 34 L160 46 L182 128 L164 134 L146 84 L144 140 L56 140 L54 84 L36 134 L18 128 L40 46 Z";
+function hoodie(c, zip){
+  return part("M68 42 Q64 8 100 6 Q136 8 132 42 Z", c, `<path d="M68 42 Q64 8 100 6 Q136 8 132 42 Z" fill="${shade}"/>`)
+   + part(HOODIE, c)
+   + `<path d="M76 38 Q100 64 124 38 Q112 24 100 24 Q88 24 76 38 Z" fill="rgba(0,0,0,.25)"/>`
+   + (zip ? `<path d="M100 52 L100 140" stroke="rgba(0,0,0,.35)" stroke-width="2"/><path d="M66 104 L72 124 M134 104 L128 124" ${line}/>`
+          : `<path d="M70 108 L130 108 L138 132 L62 132 Z" ${line}/><path d="M92 50 L90 74 M108 50 L110 74" ${line}/>`)
+   + `<path d="M56 130 L144 130 M38 124 L22 120 M162 124 L178 120" ${line}/>`;
+}
+const pants = c => part("M58 138 L142 138 L148 252 L110 252 L100 168 L90 252 L52 252 Z", c, `<path d="M58 147 L142 147 M100 147 L100 166" ${line}/>`);
+const skirt = c => part("M60 138 L140 138 L168 252 L32 252 Z", c, `<path d="M60 147 L140 147 M80 148 L66 252 M100 148 L100 252 M120 148 L134 252" ${line}/>`);
+const scaleTop = s => `<g transform="translate(100 132) scale(1.15) translate(-100 -76)">${s}</g>`;
+const DRAW = {
+  setPants: c => pants(c) + hoodie(c),
+  setSkirt: c => skirt(c) + hoodie(c),
+  zip: c => scaleTop(hoodie(c, true)),
+  bomber: c => scaleTop(
+      part("M66 30 Q100 40 134 30 L162 42 L184 124 L166 130 L148 82 L146 132 L54 132 L52 82 L34 130 L16 124 L38 42 Z", c)
+    + `<path d="M54 120 L146 120 L146 134 L54 134 Z M70 30 Q100 46 130 30 L126 20 Q100 34 74 20 Z" fill="${shade}"/>`
+    + `<path d="M100 40 L100 132 M64 94 L84 90 M136 94 L116 90 M60 60 L140 60 M58 80 L142 80 M57 100 L143 100" ${line}/>`),
+  tunic: c => part("M76 30 Q100 44 124 30 L150 40 L178 140 L160 146 L140 92 L146 228 L54 228 L60 92 L40 146 L22 140 L50 40 Z", c,
+      `<path d="M100 40 L100 72 M54 226 L58 194 M146 226 L142 194 M42 138 L26 134 M158 138 L174 134" ${line}/>`),
+  jacket: c => part("M72 40 Q100 52 128 40 L156 50 L176 168 L158 172 L144 104 L146 210 L54 210 L56 104 L42 172 L24 168 L44 50 Z", c,
+      `<path d="M86 44 L100 112 L114 44 Q100 52 86 44 Z" fill="#f3ece2"/><path d="M86 44 L74 82 L100 112 M114 44 L126 82 L100 112 M100 112 L100 210 M64 162 L88 162 M112 162 L136 162" ${line}/><circle cx="106" cy="134" r="3" fill="rgba(0,0,0,.35)"/><circle cx="106" cy="160" r="3" fill="rgba(0,0,0,.35)"/>`),
+  dress: c => part("M80 28 Q100 40 120 28 L140 36 L166 120 L150 126 L132 76 L130 112 L168 252 L32 252 L70 112 L68 76 L50 126 L34 120 L60 36 Z", c,
+      `<path d="M69 106 L131 106 L132 118 L68 118 Z" fill="${shade}"/><path d="M84 120 L70 250 M100 120 L100 250 M116 120 L130 250" ${line}/>`),
+  coat: c => part("M74 26 Q100 38 126 26 L156 38 L180 176 L162 180 L144 100 L150 240 L50 240 L56 100 L38 180 L20 176 L44 38 Z", c,
+      `<path d="M74 26 Q100 38 126 26 L156 38 L180 176 L162 180 L144 100 L150 240 L50 240 L56 100 L38 180 L20 176 L44 38 Z" fill="url(#knit)"/><path d="M80 30 L96 240 M120 30 L104 240" stroke="rgba(0,0,0,.2)" stroke-width="5"/><path d="M38 170 L22 166 M162 170 L178 166" ${line}/>`)
+};
+const garment = (shape, c) => `<svg viewBox="0 0 200 260" role="img" aria-hidden="true"><ellipse cx="100" cy="254" rx="60" ry="5" fill="rgba(0,0,0,.06)"/>${DRAW[shape](c)}</svg>`;
+
+/* ---------- helpers ---------- */
+/* Russian is the main language; English only if the visitor chose it before */
+let lang = "ru";
+try { lang = localStorage.getItem("lang") || "ru"; } catch(e) {}
+let filter = "all", current = null, pick = {colour:null, size:null, type:"stock", height:"", note:""};
+/* Meta Pixel events: do nothing until the Pixel code in <head> is switched on */
+const track = (event, data) => { if (window.fbq) window.fbq("track", event, data); };
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+const money = n => n.toLocaleString("ru-RU").replace(/ /g," ") + " ₸";
+const L = (p) => lang === "ru" ? p.ru : p.en;
+const colourName = id => COLOURS[id][lang === "ru" ? 2 : 1];
+const waLink = text => "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(text);
+
+/* remember English texts from the HTML so we can switch back */
+document.querySelectorAll("[data-t]").forEach(el => T.en[el.dataset.t] = el.textContent);
+
+/* ---------- hero: atelier clothing rail ---------- */
+function drawRail(){
+  const items = [["dress","#6e1f2f"],["setPants","#efe6d6"],["coat","#d6bf9f"],["tunic","#a3a09d"],["setSkirt","#4b4a4c"]];
+  const slot = 900 / items.length;
+  const hangers = items.map(([s,c],i) => {
+    const x = slot*i + slot/2 - 80;
+    return `<g transform="translate(${x} 70) scale(.8)">
+      <path d="M100 6 L100 -30 q0 -12 10 -12 q10 0 10 10" fill="none" stroke="#7d6f63" stroke-width="3"/>
+      <path d="M56 26 L100 0 L144 26" fill="none" stroke="#7d6f63" stroke-width="4" stroke-linecap="round"/>
+      ${DRAW[s](c)}</g>`;
+  }).join("");
+  $("rail").innerHTML = `<svg viewBox="0 0 900 380" preserveAspectRatio="xMidYMax meet" aria-label="Clothes on an atelier rail">
+    <rect x="0" y="340" width="900" height="40" fill="rgba(110,31,47,.08)"/>
+    <line x1="40" y1="34" x2="860" y2="34" stroke="#7d6f63" stroke-width="6" stroke-linecap="round"/>
+    ${hangers}</svg>`;
+}
+
+/* ---------- catalog ---------- */
+function renderChips(){
+  const all = [["all", UI[lang].all], ...Object.entries(CATS).map(([k,v]) => [k, lang==="ru"?v[1]:v[0]])];
+  $("chips").innerHTML = all.map(([k,name]) =>
+    `<button type="button" data-cat="${k}" aria-pressed="${k===filter}">${esc(name)}</button>`).join("");
+}
+function renderGrid(){
+  const list = PRODUCTS.filter(p => filter === "all" || p.cat === filter);
+  $("count").textContent = UI[lang].items(list.length);
+  $("grid").innerHTML = list.map(cardHTML).join("");
+}
+function cardHTML(p){
+  return `
+    <a class="card" href="#p-${p.id}">
+      <div class="pic">${garment(CATS[p.cat][2], COLOURS[p.colours[0]][0])}</div>
+      <h3>${esc(L(p)[0])}</h3>
+      <div class="meta"><span>${money(p.price)}</span>
+        <span class="dots">${p.colours.map(c => `<i style="background:${COLOURS[c][0]}" title="${esc(colourName(c))}"></i>`).join("")}</span></div>
+    </a>`;
+}
+
+/* ---------- product page ---------- */
+function renderProduct(){
+  const p = current, [name, desc] = L(p);
+  $("pCat").textContent = CATS[p.cat][lang==="ru"?1:0];
+  $("pName").textContent = name;
+  $("pPrice").textContent = money(p.price);
+  $("pDesc").textContent = desc;
+  $("pColours").innerHTML = p.colours.map(c => `<label title="${esc(colourName(c))}">
+    <input type="radio" name="colour" value="${c}" ${c===pick.colour?"checked":""}><span class="sw" style="background:${COLOURS[c][0]}"></span></label>`).join("");
+  $("pSizes").innerHTML = SIZES.map(s => `<label>
+    <input type="radio" name="size" value="${s}" ${s===pick.size?"checked":""}><span class="sz">${s}</span></label>`).join("");
+  updateOrder();
+  renderRelated();
+}
+function renderRelated(){
+  const p = current, i = PRODUCTS.indexOf(p);
+  const others = [...PRODUCTS.slice(i + 1), ...PRODUCTS.slice(0, i)];
+  const used = new Set([p.cat]);
+  const picks = others.filter(x => !used.has(x.cat) && used.add(x.cat)).slice(0, 4);
+  $("pRelated").innerHTML = picks.map(cardHTML).join("");}
+function updateOrder(){
+  const p = current, u = UI[lang], hex = COLOURS[pick.colour][0];
+  $("pPic").innerHTML = garment(CATS[p.cat][2], hex);
+  $("pPic").style.background = `color-mix(in srgb, ${hex} 14%, var(--paper))`;
+  $("pColourName").textContent = colourName(pick.colour);
+  const mtm = pick.type === "mtm";
+  $("pMeasure").hidden = !mtm;
+  const h = parseInt(pick.height, 10), hOk = h >= 130 && h <= 200;
+  /* The ready WhatsApp message. Each line is one fact the manager needs. */
+  const lines = [u.hello, `${L(p)[0]} (${u.code}: ${p.id})`,
+    `${u.t}: ${mtm ? u.mtm : u.stock}`,
+    `${u.c}: ${colourName(pick.colour)}`,
+    `${u.s}: ${pick.size || "—"}`];
+  if (mtm) lines.push(`${u.h}: ${hOk ? h + (lang === "ru" ? " см" : " cm") : "—"}`);
+  if (mtm && pick.note.trim()) lines.push(`${u.n}: ${pick.note.trim()}`);
+  lines.push(`${u.p}: ${money(p.price)}`);
+  const msg = lines.join("\n");
+  const ready = pick.size && (!mtm || hOk);
+  const btn = $("pOrder");
+  btn.innerHTML = WA_ICON + esc(ready ? u.order : (!pick.size ? u.pick : u.pickH));
+  if (ready){ btn.href = waLink(msg); btn.removeAttribute("aria-disabled"); }
+  else { btn.removeAttribute("href"); btn.setAttribute("aria-disabled","true"); }
+  $("pPreview").innerHTML = `<small>${esc(u.preview)}</small>${esc(msg)}`;
+}
+$("pColours").addEventListener("change", e => { pick.colour = e.target.value; updateOrder(); });
+$("sgBtn").addEventListener("click", () => { const d = $("sg"); d.open = true; d.scrollIntoView({behavior:"smooth", block:"center"}); });
+$("pSizes").addEventListener("change", e => { pick.size = e.target.value; updateOrder(); });
+$("pType").addEventListener("change", e => { pick.type = e.target.value; updateOrder(); });
+$("pHeight").addEventListener("input", e => { pick.height = e.target.value; updateOrder(); });
+$("pNote").addEventListener("input", e => { pick.note = e.target.value; updateOrder(); });
+/* Count WhatsApp clicks as "Contact" in Meta Ads */
+$("pOrder").addEventListener("click", () => { if (current) track("Contact", {content_ids:[current.id], content_type:"product", value:current.price, currency:"KZT"}); });
+$("heroWa").addEventListener("click", () => track("Contact"));
+$("contactWa").addEventListener("click", () => track("Contact"));
+
+const WA_ICON = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>`;
+
+/* ---------- language ---------- */
+function applyLang(){
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-t]").forEach(el => { const v = T[lang][el.dataset.t]; if (v) el.textContent = v; });
+  document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+  $("heroWa").href = $("contactWa").href = waLink(UI[lang].general);
+  $("heroWa").innerHTML = WA_ICON + `<span>${esc(T[lang].heroWa)}</span>`;
+  $("contactWa").innerHTML = WA_ICON + `<span>${esc(T[lang].heroWa)}</span>`;
+  $("waText").textContent = WHATSAPP_SHOWN;
+  renderChips(); renderGrid();
+  if (current) renderProduct();
+}
+document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => {
+  lang = b.dataset.lang; try { localStorage.setItem("lang", lang); } catch(e) {}
+  applyLang();
+}));
+$("chips").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  filter = b.dataset.cat; renderChips(); renderGrid();
+});
+
+/* ---------- simple page switching with #p-product-id ---------- */
+function route(){
+  const m = location.hash.match(/^#p-([\w-]+)$/);
+  const p = m && PRODUCTS.find(x => x.id === m[1]);
+  if (p){
+    if (current !== p){
+      current = p; pick = {colour:p.colours[0], size:null, type:"stock", height:"", note:""};
+      document.querySelector('#pType input[value="stock"]').checked = true;
+      $("pHeight").value = ""; $("pNote").value = "";
+      track("ViewContent", {content_ids:[p.id], content_type:"product", value:p.price, currency:"KZT"});
+    }
+    $("home").hidden = true; $("product").hidden = false;
+    renderProduct(); window.scrollTo(0,0);
+  } else {
+    const wasProduct = !$("product").hidden;
+    current = null; $("home").hidden = false; $("product").hidden = true;
+    if (wasProduct && location.hash){ const t = document.querySelector(location.hash); if (t) t.scrollIntoView(); }
+  }
+}
+window.addEventListener("hashchange", route);
+
+drawRail(); applyLang(); route();
+document.querySelectorAll(".band").forEach(s=>s.classList.add("reveal"));
+const io = new IntersectionObserver(list=>list.forEach(e=>{
+  if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
+}), {threshold:.12});
+document.querySelectorAll(".reveal").forEach(s=>io.observe(s));
+}
+</script>
+</body>
+</html>
